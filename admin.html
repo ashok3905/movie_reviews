@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - TFI Banisa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #667eea;
+            --primary-dark: #5568d3;
+            --secondary: #764ba2;
+            --accent: #f093fb;
+            --success: #10b981;
+            --error: #ef4444;
+            --warning: #fbbf24;
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.7);
+            --text-muted: rgba(255, 255, 255, 0.5);
+            --border-color: rgba(255, 255, 255, 0.2);
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --input-bg: rgba(255, 255, 255, 0.1);
+            --shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 25px 60px rgba(0, 0, 0, 0.4);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+            color: var(--text-primary);
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 50%, #1e1b4b 100%);
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: moveGrid 20s linear infinite;
+        }
+
+        @keyframes moveGrid {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            animation: twinkle 3s infinite;
+        }
+
+        .star:nth-child(1) { top: 20%; left: 20%; animation-delay: 0s; }
+        .star:nth-child(2) { top: 40%; left: 60%; animation-delay: 0.5s; }
+        .star:nth-child(3) { top: 60%; left: 30%; animation-delay: 1s; }
+        .star:nth-child(4) { top: 80%; left: 70%; animation-delay: 1.5s; }
+        .star:nth-child(5) { top: 30%; left: 80%; animation-delay: 2s; }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+
+        /* Container */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: var(--card-bg);
+            backdrop-filter: blur(30px);
+            box-shadow: var(--shadow);
+            padding: 15px 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+
+        .logo {
+            font-size: 36px;
+            filter: drop-shadow(0 5px 15px rgba(102, 126, 234, 0.5));
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .brand-text {
+            font-family: 'Poppins', sans-serif;
+            font-size: 22px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .admin-badge {
+            background: linear-gradient(135deg, var(--warning) 0%, #f59e0b 100%);
+            color: #000;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-left: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 25px;
+            border: 1px solid var(--border-color);
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .user-name {
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--text-primary);
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'Inter', sans-serif;
+            letter-spacing: 0.3px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: var(--primary);
+        }
+
+        .btn-logout {
+            background: linear-gradient(135deg, var(--error) 0%, #dc2626 100%);
+            color: white;
+        }
+
+        .btn-logout:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(239, 68, 68, 0.3);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+            width: 100%;
+            padding: 16px 24px;
+            font-size: 16px;
+            border-radius: 12px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Main Content */
+        .main-content {
+            padding-top: 100px;
+            padding-bottom: 50px;
+            min-height: 100vh;
+        }
+
+        /* Page Header */
+        .page-header {
+            text-align: center;
+            margin-bottom: 50px;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .page-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 2px 20px rgba(255, 255, 255, 0.3);
+            letter-spacing: -1px;
+        }
+
+        .page-subtitle {
+            font-size: 18px;
+            color: var(--text-secondary);
+            font-weight: 400;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .stat-icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* Form Container */
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            animation: scaleIn 0.6s ease;
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .admin-form {
+            background: var(--card-bg);
+            backdrop-filter: blur(30px);
+            border-radius: 24px;
+            padding: 45px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .form-group {
+            margin-bottom: 28px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+            letter-spacing: 0.3px;
+        }
+
+        .required {
+            color: var(--error);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            background: rgba(15, 23, 42, 0.5);
+            color: var(--text-primary);
+            font-size: 15px;
+            font-weight: 400;
+            transition: var(--transition);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(15, 23, 42, 0.7);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: var(--text-muted);
+        }
+
+        /* Image Upload */
+        .file-upload input[type="file"] {
+            display: none;
+        }
+
+        .image-preview {
+            width: 100%;
+            height: 320px;
+            border: 3px dashed var(--border-color);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            background: rgba(15, 23, 42, 0.3);
+            margin-top: 10px;
+        }
+
+        .image-preview:hover {
+            border-color: var(--primary);
+            background: rgba(15, 23, 42, 0.5);
+            transform: scale(1.01);
+        }
+
+        .preview-placeholder {
+            text-align: center;
+            color: var(--text-secondary);
+        }
+
+        .preview-icon {
+            font-size: 60px;
+            display: block;
+            margin-bottom: 15px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .preview-placeholder p {
+            margin-bottom: 8px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .preview-placeholder small {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .image-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .remove-image {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--error) 0%, #dc2626 100%);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(239, 68, 68, 0.3);
+        }
+
+        .remove-image:hover {
+            transform: rotate(90deg) scale(1.1);
+            box-shadow: 0 8px 20px rgba(239, 68, 68, 0.5);
+        }
+
+        /* Ratings Section */
+        .ratings-section {
+            background: rgba(15, 23, 42, 0.5);
+            padding: 32px;
+            border-radius: 16px;
+            margin: 30px 0;
+            border: 1px solid var(--border-color);
+        }
+
+        .ratings-section h3 {
+            margin-bottom: 28px;
+            font-size: 22px;
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .rating-group {
+            margin-bottom: 28px;
+        }
+
+        .rating-group label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .rating-slider {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .rating-slider input[type="range"] {
+            flex: 1;
+            height: 8px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.2);
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        .rating-slider input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            cursor: pointer;
+            box-shadow: 0 3px 12px rgba(102, 126, 234, 0.5);
+            transition: var(--transition);
+        }
+
+        .rating-slider input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.7);
+        }
+
+        .rating-display {
+            font-size: 20px;
+            font-weight: 800;
+            min-width: 45px;
+            text-align: right;
+            color: var(--success);
+        }
+
+        .overall-rating-display {
+            margin-top: 32px;
+            padding: 24px;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            border-radius: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 2px solid var(--primary);
+        }
+
+        .overall-label {
+            font-size: 18px;
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .overall-value {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--warning);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Character Count */
+        .char-count {
+            display: block;
+            text-align: right;
+            margin-top: 8px;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        /* Notifications */
+        .notification {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            padding: 18px 26px;
+            border-radius: 14px;
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            z-index: 9999;
+            animation: slideIn 0.4s ease, slideOut 0.4s ease 2.6s;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            max-width: 380px;
+            backdrop-filter: blur(10px);
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideOut {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+        }
+
+        .notification.success {
+            background: linear-gradient(135deg, var(--success) 0%, #059669 100%);
+        }
+
+        .notification.error {
+            background: linear-gradient(135deg, var(--error) 0%, #dc2626 100%);
+        }
+
+        .notification.warning {
+            background: linear-gradient(135deg, var(--warning) 0%, #f59e0b 100%);
+        }
+
+        .notification-icon {
+            font-size: 22px;
+        }
+
+        /* Loading State */
+        .loading {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 36px;
+            }
+
+            .page-subtitle {
+                font-size: 16px;
+            }
+
+            .nav-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .admin-form {
+                padding: 35px 25px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .notification {
+                top: 20px;
+                right: 20px;
+                left: 20px;
+                max-width: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page-title {
+                font-size: 28px;
+            }
+
+            .btn {
+                padding: 12px 18px;
+                font-size: 13px;
+            }
+
+            .admin-form {
+                padding: 25px 20px;
+            }
+
+            .logo {
+                font-size: 28px;
+            }
+
+            .brand-text {
+                font-size: 18px;
+            }
+        }
+
+        /* Utility Classes */
+        .hidden {
+            display: none !important;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            border: 2px solid transparent;
+            background-clip: padding-box;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.3);
+            background-clip: padding-box;
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="index.html" class="nav-brand">
+                <span class="logo">🎬</span>
+                <span class="brand-text">TFI Banisa<span class="admin-badge">Admin</span></span>
+            </a>
+            <div class="nav-links">
+                <div class="user-info">
+                    <div class="user-avatar" id="userAvatar">A</div>
+                    <span class="user-name" id="adminName">Admin</span>
+                </div>
+                <a href="index.html" class="btn btn-secondary">
+                    <span>👁️ View Site</span>
+                </a>
+                <button id="logoutBtn" class="btn btn-logout">
+                    <span>🚪 Logout</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container main-content">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1 class="page-title">Admin Dashboard</h1>
+            <p class="page-subtitle">Add and manage movie reviews for your audience</p>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid" id="statsGrid">
+            <div class="stat-card">
+                <div class="stat-icon">🎬</div>
+                <div class="stat-value" id="totalMovies">0</div>
+                <div class="stat-label">Total Movies</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">⭐</div>
+                <div class="stat-value" id="avgRating">0.0</div>
+                <div class="stat-label">Avg Rating</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+                <div class="stat-value" id="totalUsers">0</div>
+                <div class="stat-label">Total Users</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">💬</div>
+                <div class="stat-value" id="totalReviews">0</div>
+                <div class="stat-label">User Reviews</div>
+            </div>
+        </div>
+
+        <!-- Add Movie Form -->
+        <div class="form-container">
+            <form id="addMovieForm" class="admin-form">
+                <!-- Movie Title -->
+                <div class="form-group">
+                    <label>🎥 Movie Title <span class="required">*</span></label>
+                    <input type="text" id="movieTitle" placeholder="Enter movie title" required>
+                </div>
+
+                <!-- Movie Poster -->
+                <div class="form-group">
+                    <label>🖼️ Movie Poster <span class="required">*</span></label>
+                    <div class="file-upload">
+                        <input type="file" id="movieImage" accept="image/*" required>
+                        <div id="imagePreview" class="image-preview">
+                            <div class="preview-placeholder">
+                                <span class="preview-icon">📸</span>
+                                <p>Click to upload movie poster</p>
+                                <small>JPG, PNG, GIF or WEBP (Max 5MB)</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ratings Section -->
+                <div class="ratings-section">
+                    <h3>⭐ Rate the Movie</h3>
+                    
+                    <div class="rating-group">
+                        <label>🎭 Actors Performance</label>
+                        <div class="rating-slider">
+                            <input type="range" id="actorsRating" min="0" max="10" step="0.5" value="5">
+                            <span class="rating-display" id="actorsDisplay">5.0</span>
+                        </div>
+                    </div>
+
+                    <div class="rating-group">
+                        <label>🎬 Production Values</label>
+                        <div class="rating-slider">
+                            <input type="range" id="productionRating" min="0" max="10" step="0.5" value="5">
+                            <span class="rating-display" id="productionDisplay">5.0</span>
+                        </div>
+                    </div>
+
+                    <div class="rating-group">
+                        <label>📖 Story & Screenplay</label>
+                        <div class="rating-slider">
+                            <input type="range" id="storyRating" min="0" max="10" step="0.5" value="5">
+                            <span class="rating-display" id="storyDisplay">5.0</span>
+                        </div>
+                    </div>
+
+                    <div class="rating-group">
+                        <label>🎵 Music & Background Score</label>
+                        <div class="rating-slider">
+                            <input type="range" id="musicRating" min="0" max="10" step="0.5" value="5">
+                            <span class="rating-display" id="musicDisplay">5.0</span>
+                        </div>
+                    </div>
+
+                    <div class="overall-rating-display">
+                        <span class="overall-label">Overall Rating:</span>
+                        <span class="overall-value">
+                            <span>⭐</span>
+                            <span id="overallRating">5.0</span>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Review Text -->
+                <div class="form-group">
+                    <label>✍️ Your Expert Review <span class="required">*</span></label>
+                    <textarea id="movieReview" rows="8" placeholder="Write your detailed review here..." required></textarea>
+                    <small class="char-count"><span id="charCount">0</span> characters</small>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="btn btn-primary">
+                    <span>🚀 Publish Review</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // ===== GLOBAL VARIABLES =====
+        let currentUser = null;
+
+        // ===== NOTIFICATION SYSTEM =====
+        function showNotification(message, type = 'info') {
+            const existing = document.querySelector('.notification');
+            if (existing) existing.remove();
+
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            
+            let icon = type === 'success' ? '✓' : type === 'error' ? '✕' : type === 'warning' ? '⚠' : 'ℹ';
+            
+            notification.innerHTML = `
+                <span class="notification-icon">${icon}</span>
+                <span>${message}</span>
+            `;
+            
+            document.body.appendChild(notification);
+            setTimeout(() => notification.remove(), 3000);
+        }
+
+        // ===== CHECK ADMIN AUTHENTICATION =====
+        async function checkAdminAuth() {
+            try {
+                const response = await fetch('/api/auth/check');
+                const data = await response.json();
+                
+                if (!data.authenticated) {
+                    showNotification('Please login to access admin panel', 'error');
+                    setTimeout(() => window.location.href = 'login.html', 1500);
+                    return false;
+                }
+                
+                if (!data.user.isAdmin) {
+                    showNotification('Access denied. Admin privileges required!', 'error');
+                    setTimeout(() => window.location.href = 'index.html', 1500);
+                    return false;
+                }
+                
+                currentUser = data.user;
+                updateAdminUI();
+                loadStats();
+                return true;
+                
+            } catch (error) {
+                console.error('Auth check failed:', error);
+                showNotification('Connection error. Please try again.', 'error');
+                setTimeout(() => window.location.href = 'login.html', 1500);
+                return false;
+            }
+        }
+
+        // ===== UPDATE ADMIN UI =====
+        function updateAdminUI() {
+            if (!currentUser) return;
+            
+            const adminNameEl = document.getElementById('adminName');
+            const userAvatar = document.getElementById('userAvatar');
+            
+            if (adminNameEl) {
+                adminNameEl.textContent = currentUser.name;
+            }
+            
+            if (userAvatar && currentUser.name) {
+                userAvatar.textContent = currentUser.name.charAt(0).toUpperCase();
+            }
+        }
+
+        // ===== LOAD STATISTICS =====
+        async function loadStats() {
+            try {
+                const [moviesRes, usersRes, reviewsRes] = await Promise.all([
+                    fetch('/api/movies'),
+                    fetch('/api/stats/users'),
+                    fetch('/api/stats/reviews')
+                ]);
+
+                const movies = await moviesRes.json();
+                
+                // Update total movies
+                document.getElementById('totalMovies').textContent = movies.length;
+
+                // Calculate average rating
+                if (movies.length > 0) {
+                    const avgRating = movies.reduce((sum, movie) => {
+                        const rating = (
+                            parseFloat(movie.actors_rating) +
+                            parseFloat(movie.production_rating) +
+                            parseFloat(movie.story_rating) +
+                            parseFloat(movie.music_rating)
+                        ) / 4;
+                        return sum + rating;
+                    }, 0) / movies.length;
+                    document.getElementById('avgRating').textContent = avgRating.toFixed(1);
+                } else {
+                    document.getElementById('avgRating').textContent = '0.0';
+                }
+
+                // Update other stats if endpoints exist
+                if (usersRes.ok) {
+                    const usersData = await usersRes.json();
+                    document.getElementById('totalUsers').textContent = usersData.count || 0;
+                }
+
+                if (reviewsRes.ok) {
+                    const reviewsData = await reviewsRes.json();
+                    document.getElementById('totalReviews').textContent = reviewsData.count || 0;
+                }
+
+            } catch (error) {
+                console.error('Failed to load stats:', error);
+            }
+        }
+
+        // ===== LOGOUT FUNCTION =====
+        async function logout() {
+    try {
+        const response = await fetch('/api/logout', { method: 'POST' });
+        
+        if (response.ok) {
+            showNotification('Logged out successfully!', 'success');
+            setTimeout(() => window.location.href = 'index.html', 1000); // ✅ Changed
+        } else {
+            showNotification('Logout failed', 'error');
+        }
+    } catch (error) {
+        showNotification('Connection error', 'error');
+    }
+}
+
+        // ===== IMAGE PREVIEW HANDLER =====
+        document.getElementById('movieImage').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                // Check file size (5MB max)
+                if (file.size > 5 * 1024 * 1024) {
+                    showNotification('Image size must be less than 5MB', 'error');
+                    this.value = '';
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    document.getElementById('imagePreview').innerHTML = `
+                        <img src="${event.target.result}" alt="Preview">
+                        <button type="button" class="remove-image" onclick="removeImage()">✕</button>
+                    `;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // ===== REMOVE IMAGE =====
+        function removeImage() {
+            document.getElementById('movieImage').value = '';
+            document.getElementById('imagePreview').innerHTML = `
+                <div class="preview-placeholder">
+                    <span class="preview-icon">📸</span>
+                    <p>Click to upload movie poster</p>
+                    <small>JPG, PNG, GIF or WEBP (Max 5MB)</small>
+                </div>
+            `;
+        }
+
+        // ===== RATING SLIDERS =====
+        const ratingInputs = {
+            actorsRating: 'actorsDisplay',
+            productionRating: 'productionDisplay',
+            storyRating: 'storyDisplay',
+            musicRating: 'musicDisplay'
+        };
+
+        Object.keys(ratingInputs).forEach(inputId => {
+            const input = document.getElementById(inputId);
+            const display = document.getElementById(ratingInputs[inputId]);
+            
+            input.addEventListener('input', () => {
+                display.textContent = parseFloat(input.value).toFixed(1);
+                updateOverallRating();
+            });
+        });
+
+        // ===== UPDATE OVERALL RATING =====
+        function updateOverallRating() {
+            const actors = parseFloat(document.getElementById('actorsRating').value);
+            const production = parseFloat(document.getElementById('productionRating').value);
+            const story = parseFloat(document.getElementById('storyRating').value);
+            const music = parseFloat(document.getElementById('musicRating').value);
+            
+            const overall = ((actors + production + story + music) / 4).toFixed(1);
+            document.getElementById('overallRating').textContent = overall;
+        }
+
+        // ===== CHARACTER COUNT =====
+        document.getElementById('movieReview').addEventListener('input', function() {
+            document.getElementById('charCount').textContent = this.value.length;
+        });
+
+        // ===== FORM SUBMISSION =====
+        document.getElementById('addMovieForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const form = e.target;
+            const submitBtn = form.querySelector('button[type="submit"]');
+            
+            // Get form data
+            const title = document.getElementById('movieTitle').value.trim();
+            const image = document.getElementById('movieImage').files[0];
+            const review = document.getElementById('movieReview').value.trim();
+            const actorsRating = document.getElementById('actorsRating').value;
+            const productionRating = document.getElementById('productionRating').value;
+            const storyRating = document.getElementById('storyRating').value;
+            const musicRating = document.getElementById('musicRating').value;
+            
+            // Validation
+            if (!title) {
+                showNotification('Please enter movie title', 'warning');
+                return;
+            }
+            
+            if (!image) {
+                showNotification('Please upload a movie poster', 'warning');
+                return;
+            }
+            
+            if (!review) {
+                showNotification('Please write a review', 'warning');
+                return;
+            }
+            
+            if (review.length < 50) {
+                showNotification('Review must be at least 50 characters', 'warning');
+                return;
+            }
+            
+            // Disable form during submission
+            form.classList.add('loading');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span>⏳ Publishing...</span>';
+            
+            // Create FormData
+            const formData = new FormData();
+            formData.append('title', title);
+            formData.append('image', image);
+            formData.append('review', review);
+            formData.append('actorsRating', actorsRating);
+            formData.append('productionRating', productionRating);
+            formData.append('storyRating', storyRating);
+            formData.append('musicRating', musicRating);
+            
+            try {
+                const response = await fetch('/api/movies', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showNotification('🎉 Movie review published successfully!', 'success');
+                    
+                    // Reset form after delay
+                    setTimeout(() => {
+                        form.reset();
+                        removeImage();
+                        document.getElementById('charCount').textContent = '0';
+                        
+                        // Reset sliders to 5.0
+                        Object.keys(ratingInputs).forEach(inputId => {
+                            document.getElementById(inputId).value = 5;
+                            document.getElementById(ratingInputs[inputId]).textContent = '5.0';
+                        });
+                        updateOverallRating();
+                        
+                        // Reload stats
+                        loadStats();
+                        
+                        // Re-enable form
+                        form.classList.remove('loading');
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = '<span>🚀 Publish Review</span>';
+                    }, 1500);
+                } else {
+                    throw new Error(data.error || 'Failed to publish review');
+                }
+            } catch (error) {
+                console.error('Submission error:', error);
+                showNotification(error.message || 'Failed to publish review', 'error');
+                
+                // Re-enable form
+                form.classList.remove('loading');
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<span>🚀 Publish Review</span>';
+            }
+        });
+
+        // ===== LOGOUT BUTTON =====
+        document.getElementById('logoutBtn').addEventListener('click', logout);
+
+        // ===== INITIALIZE ON PAGE LOAD =====
+        document.addEventListener('DOMContentLoaded', () => {
+            checkAdminAuth();
+        });
+
+        // ===== PREVENT BACK BUTTON AFTER LOGOUT =====
+        window.addEventListener('pageshow', function(event) {
+            if (event.persisted) {
+                window.location.reload();
+            }
+        });
+
+        // ===== IMAGE PREVIEW CLICK HANDLER =====
+        document.getElementById('imagePreview').addEventListener('click', function() {
+            if (!this.querySelector('img')) {
+                document.getElementById('movieImage').click();
+            }
+        });
+    </script>
+</body>
+</html>
